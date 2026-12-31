@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6554e8">
+  <title>Wave Messenger</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wave" viewBox="0 0 40 40"><path d="M5 22c5-10 9-10 14-2s8 8 16-3M5 29c5-10 9-10 14-2s8 8 16-3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 8c-1.4 0-2.7-.3-3.8-.9L4 20l1.3-4A8 8 0 1 1 20 11.5Z"/><path d="M8 11.5h8"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m3 3 19 9-19 9 4-9-4-9Zm4 9h15"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9h.1M15 9h.1"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/></symbol>
+  </svg>
+
+  <main id="welcome" class="welcome">
+    <section class="welcome-card">
+      <div class="welcome-form">
+        <div class="brand"><span class="brand-mark"><svg><use href="#wave"/></svg></span><span>Wave <small>Messenger</small></span></div>
+        <div class="eyebrow">আপনার কথোপকথনের জায়গা</div>
+        <h1>কথা শুরু করুন</h1>
+        <p>একটি নাম বেছে নিয়ে Wave-এ যোগ দিন। অন্য সদস্যদের সঙ্গে সরাসরি চ্যাট করুন।</p>
+        <form id="join-form">
+          <label for="name">আপনার নাম</label>
+          <input id="name" name="name" maxlength="40" autocomplete="nickname" placeholder="যেমন, রাফি" required>
+          <button class="primary" type="submit">Wave-এ যোগ দিন <span aria-hidden="true">→</span></button>
+          <p class="form-error" id="join-error" role="alert"></p>
+        </form>
+        <div id="saved-profiles" class="saved-profiles" hidden>
+          <span>আগের প্রোফাইল</span>
+          <div id="saved-profile-list"></div>
+        </div>
+        <div class="welcome-note"><span class="note-dot"></span> অনলাইন ডেমো · ব্যক্তিগত তথ্য লিখবেন না</div>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-bubble art-a">হ্যালো! <span>👋</span></div>
+        <div class="art-bubble art-b">কেমন আছেন?</div>
+        <div class="art-bubble art-c"><i></i><i></i><i></i></div>
+        <div class="art-caption">Conversations, in sync.</div>
+      </div>
+    </section>
+  </main>
+
+  <main id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <header class="side-head">
+        <div class="brand"><span class="brand-mark"><svg><use href="#wave"/></svg></span><span>Wave <small>Messenger</small></span></div>
+        <button id="new-chat" class="icon-button compose" title="নতুন চ্যাট" aria-label="নতুন চ্যাট"><svg><use href="#plus"/></svg></button>
+      </header>
+      <div class="side-content">
+        <h2>চ্যাট</h2>
+        <div class="search-box"><svg><use href="#search"/></svg><input id="search" placeholder="চ্যাট খুঁজুন" aria-label="চ্যাট খুঁজুন"></div>
+        <div class="section-label">কথোপকথন</div>
+      </div>
+      <div id="chat-list" class="chat-list"></div>
+      <div class="demo-note">ডেমো সংস্করণ · ব্যক্তিগত তথ্য লিখবেন না</div>
+      <footer class="profile-bar"><span id="my-avatar" class="avatar"></span><div class="profile-info"><strong id="my-name"></strong><span><i id="connection-dot"></i><span id="connection-text">সংযুক্ত</span></span></div><button id="switch-profile" class="text-button">প্রোফাইল বদলান</button></footer>
+    </aside>
+    <section class="conversation">
+      <div id="empty-chat" class="empty-chat">
+        <div class="empty-icon"><svg><use href="#chat"/></svg></div>
+        <h2>আপনার কথোপকথন</h2>
+        <p>একটি চ্যাট বেছে নিন অথবা নতুন কথোপকথন শুরু করুন।</p>
+        <button id="empty-new" class="primary compact"><svg><use href="#plus"/></svg> নতুন চ্যাট</button>
+      </div>
+      <div id="active-chat" class="active-chat" hidden>
+        <header class="chat-head">
+          <button id="back" class="icon-button back" aria-label="চ্যাট তালিকায় ফিরুন"><svg><use href="#back"/></svg></button>
+          <span id="peer-avatar" class="avatar"></span>
+          <div class="peer-info"><strong id="peer-name"></strong><span>ডেমো চ্যাট</span></div>
+        </header>
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+        <div class="compose-area">
+          <div id="emoji-picker" class="emoji-picker" hidden></div>
+          <form id="message-form" class="message-form">
+            <button id="emoji-button" type="button" class="icon-button emoji-button" aria-label="ইমোজি" title="ইমোজি"><svg><use href="#smile"/></svg></button>
+            <textarea id="message" rows="1" maxlength="4000" placeholder="মেসেজ লিখুন…" aria-label="মেসেজ লিখুন"></textarea>
+            <button class="send-button" type="submit" aria-label="পাঠান" title="পাঠান"><svg><use href="#send"/></svg></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="member-dialog">
+    <div class="dialog-head"><h2>নতুন চ্যাট</h2><button id="close-dialog" class="icon-button" aria-label="বন্ধ করুন"><svg><use href="#close"/></svg></button></div>
+    <div class="search-box"><svg><use href="#search"/></svg><input id="member-search" placeholder="সদস্য খুঁজুন" aria-label="সদস্য খুঁজুন"></div>
+    <div id="member-list" class="member-list"></div>
+  </dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
